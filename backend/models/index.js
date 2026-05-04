@@ -1,0 +1,18 @@
+const sequelize = require('../config/database');
+const User = require('./User');
+const Project = require('./Project');
+const Task = require('./Task');
+const ProjectMember = require('./ProjectMember');
+User.hasMany(Project, { foreignKey: 'owner_id', as: 'ownedProjects' });
+Project.belongsTo(User, { foreignKey: 'owner_id', as: 'owner' });
+Project.hasMany(ProjectMember, { foreignKey: 'project_id', as: 'members' });
+ProjectMember.belongsTo(Project, { foreignKey: 'project_id', as: 'project' });
+User.hasMany(ProjectMember, { foreignKey: 'user_id', as: 'projectMemberships' });
+ProjectMember.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
+Project.hasMany(Task, { foreignKey: 'project_id', as: 'tasks' });
+Task.belongsTo(Project, { foreignKey: 'project_id', as: 'project' });
+User.hasMany(Task, { foreignKey: 'assigned_to', as: 'assignedTasks' });
+Task.belongsTo(User, { foreignKey: 'assigned_to', as: 'assignee' });
+User.hasMany(Task, { foreignKey: 'created_by', as: 'createdTasks' });
+Task.belongsTo(User, { foreignKey: 'created_by', as: 'creator' });
+module.exports = { sequelize, User, Project, Task, ProjectMember };
