@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: 'https://taskflow-app-production-8fc0.up.railway.app/api',
   headers: {
     'Content-Type': 'application/json',
   },
